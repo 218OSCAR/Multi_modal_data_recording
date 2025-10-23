@@ -1,0 +1,29 @@
+{
+  "configurations": [
+    {
+      "browse": {
+        "databaseFilename": "${default}",
+        "limitSymbolsToIncludedHeaders": false
+      },
+      "includePath": [
+        "/home/mirmi/forceros_ws/devel/include/**",
+        "/opt/ros/noetic/include/**",
+        "/home/mirmi/forceros_ws/src/bota_driver/bota_node/bota_node/include/**",
+        "/home/mirmi/forceros_ws/src/bota_driver/bota_node/bota_signal_handler/include/**",
+        "/home/mirmi/forceros_ws/src/bota_driver/bota_node/bota_worker/include/**",
+        "/home/mirmi/forceros_ws/src/bota_driver/rokubimini/include/**",
+        "/home/mirmi/forceros_ws/src/bota_driver/rokubimini_bus_manager/include/**",
+        "/home/mirmi/forceros_ws/src/bota_driver/rokubimini_ethercat/include/**",
+        "/home/mirmi/forceros_ws/src/bota_driver/rokubimini_serial/include/**",
+        "/home/mirmi/forceros_ws/src/bota_driver/udp_wrench_subscriber/include/**",
+        "/usr/include/**"
+      ],
+      "name": "ROS",
+      "intelliSenseMode": "gcc-x64",
+      "compilerPath": "/usr/bin/gcc",
+      "cStandard": "gnu11",
+      "cppStandard": "c++14"
+    }
+  ],
+  "version": 4
+}

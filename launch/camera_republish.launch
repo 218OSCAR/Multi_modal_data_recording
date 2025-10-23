@@ -1,0 +1,21 @@
+<launch>
+  <!-- RealSense RGB: /arm_rs/color/image_raw  (CompressedImage) -->
+  <node pkg="image_transport" type="republish" name="rs_rgb_repub"
+        args="compressed in:=/arm_rs/color/image_raw  raw out:=/rs_proxy/color_raw"
+        output="screen"/>
+
+  <!-- RealSense ????: /arm_rs/aligned_depth_to_color/image_raw (compressedDepth) -->
+  <node pkg="image_transport" type="republish" name="rs_depth_repub"
+        args="compressedDepth in:=/arm_rs/aligned_depth_to_color/image_raw  raw out:=/rs_proxy/depth_raw"
+        output="screen"/>
+
+  <!-- Kinect RGB -->
+  <node pkg="image_transport" type="republish" name="k_rgb_repub"
+        args="compressed in:=/robot/top_right_rgbd_camera_1/rgb/image_raw  raw out:=/k_proxy/color_raw"
+        output="screen"/>
+
+  <!-- Kinect ???? -->
+  <node pkg="image_transport" type="republish" name="k_depth_repub"
+        args="compressedDepth in:=/robot/top_right_rgbd_camera_1/depth_to_rgb/image_raw  raw out:=/k_proxy/depth_raw"
+        output="screen"/>
+</launch>

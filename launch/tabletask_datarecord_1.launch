@@ -1,0 +1,110 @@
+<launch>
+  <!-- 输出与采样频率 -->
+  <arg name="out_dir"   default="/home/mirmi/forceros_ws/src/TacUmi_data"/>
+  <arg name="rate_hz"   default="10.0"/>
+  <arg name="slop_sec"  default="0.10"/>
+
+  <!-- 设备开关 -->
+  <arg name="enable_rs"       default="true"/>
+  <arg name="enable_kinect"   default="false"/>
+  <arg name="enable_kinect2"  default="false"/>
+  <arg name="enable_arm"       default="false"/>
+  <arg name="enable_grip"      default="false"/>
+  <arg name="enable_base"      default="false"/>
+  <arg name="enable_base_pose" default="false"/>
+  <!-- 新增：触觉与F/T -->
+  <arg name="enable_tactile"  default="true"/>
+  <arg name="enable_ft"       default="true"/>
+
+  <!-- 深度开关 -->
+  <arg name="enable_rs_depth"      default="false"/>
+  <arg name="enable_kinect_depth"  default="false"/>
+  <arg name="enable_kinect2_depth" default="false"/>
+
+  <!-- 图像话题（按你的系统：raw/compressed） -->
+  <arg name="rs_color_topic"     default="/camera/color/image_raw/compressed"/>
+  <arg name="rs_depth_topic"     default="/camera/aligned_depth_to_color/image_raw/compressed"/>
+  <arg name="kinect_color_topic" default="/k4a1/rgb/image_raw/compressed"/>
+  <arg name="kinect_depth_topic" default="/k4a1/depth_to_rgb/image_raw/compressed"/>
+  <arg name="kinect2_color_topic" default="/robot/top_right_rgbd_camera_2/rgb/image_raw/compressed"/>
+  <arg name="kinect2_depth_topic" default="/robot/top_right_rgbd_camera_2/depth_to_rgb/image_raw/compressed"/>
+
+  <!-- 新增：触觉相机（GelSight）话题 → 单路 Image/raw -->
+  <arg name="tactile_topic" default="/gelsight/image_raw"/>
+
+  <!-- 新增：F/T 话题（WrenchStamped） -->
+  <arg name="ft_topic" default="/inertial_wrench_compensation/wrench_compensated"/>
+
+  <!-- 机械臂/夹爪/末端等（按你的脚本需要，可继续扩展） -->
+  <arg name="arm_joint_topic" default="/franka_state_controller/joint_states"/>
+  <!-- 若你的代码里用到 franka_state_topic 或 gripper_joint_topic，可以在此补充对应 arg+param -->
+
+  <!-- 图像时间戳与预热 -->
+  <arg name="img_stamp_mode" default="auto"/>   <!-- auto|msg|now -->
+  <arg name="max_stamp_skew" default="1.0"/>
+  <arg name="rs_prewarm_frames"     default="30"/>
+  <arg name="kinect_prewarm_frames" default="30"/>
+  <!-- 新增：触觉预热帧数（与你在 start_episode 里使用的一致） -->
+  <arg name="tactile_prewarm_frames" default="5"/>
+
+  <!-- 末端执行器是否为必需（影响 required_keys） -->
+  <arg name="require_ee" default="false"/>
+
+  <!-- 底座位姿 odom 话题 -->
+  <arg name="base_odom_topic" default="/robot/robotnik_base_control/odom"/>
+
+  <node pkg="data_record" type="tabletask_datarecord_1.py" name="darko_tabletask_datarecord_1"
+        output="screen" clear_params="true">
+
+    <!-- 输出目录、采样与对齐 -->
+    <param name="out_dir"  value="$(arg out_dir)"/>
+    <param name="rate_hz"  value="$(arg rate_hz)"/>
+    <param name="slop_sec" value="$(arg slop_sec)"/>
+
+    <!-- 设备开关 -->
+    <param name="enable_rs"       value="$(arg enable_rs)"/>
+    <param name="enable_kinect"   value="$(arg enable_kinect)"/>
+    <param name="enable_kinect2"  value="$(arg enable_kinect2)"/>
+    <!-- 机械臂/夹爪/底座/底座位姿开关 -->
+    <param name="enable_arm"       value="$(arg enable_arm)"/>
+    <param name="enable_grip"      value="$(arg enable_grip)"/>
+    <param name="enable_base"      value="$(arg enable_base)"/>
+    <param name="enable_base_pose" value="$(arg enable_base_pose)"/>
+    <!-- 新增：触觉与F/T 开关 -->
+    <param name="enable_tactile"  value="$(arg enable_tactile)"/>
+    <param name="enable_ft"       value="$(arg enable_ft)"/>
+
+    <!-- 深度开关 -->
+    <param name="enable_rs_depth"      value="$(arg enable_rs_depth)"/>
+    <param name="enable_kinect_depth"  value="$(arg enable_kinect_depth)"/>
+    <param name="enable_kinect2_depth" value="$(arg enable_kinect2_depth)"/>
+
+    
+
+    <!-- 图像话题 -->
+    <param name="rs_color_topic"      value="$(arg rs_color_topic)"/>
+    <param name="rs_depth_topic"      value="$(arg rs_depth_topic)"/>
+    <param name="kinect_color_topic"  value="$(arg kinect_color_topic)"/>
+    <param name="kinect_depth_topic"  value="$(arg kinect_depth_topic)"/>
+    <param name="kinect2_color_topic" value="$(arg kinect2_color_topic)"/>
+    <param name="kinect2_depth_topic" value="$(arg kinect2_depth_topic)"/>
+    <!-- 新增：触觉相机话题 -->
+    <param name="tactile_topic" value="$(arg tactile_topic)"/>
+
+    <!-- 新增：F/T 话题 -->
+    <param name="ft_topic" value="$(arg ft_topic)"/>
+
+    <!-- Arm / 末端 / Odom -->
+    <param name="arm_joint_topic" value="$(arg arm_joint_topic)"/>
+    <param name="require_ee"      value="$(arg require_ee)"/>
+    <param name="base_odom_topic" value="$(arg base_odom_topic)"/>
+
+    <!-- 图像时间戳与预热 -->
+    <param name="img_stamp_mode"        value="$(arg img_stamp_mode)"/>
+    <param name="max_stamp_skew"        value="$(arg max_stamp_skew)"/>
+    <param name="rs_prewarm_frames"     value="$(arg rs_prewarm_frames)"/>
+    <param name="kinect_prewarm_frames" value="$(arg kinect_prewarm_frames)"/>
+    <!-- 新增：触觉预热帧数 -->
+    <param name="tactile_prewarm_frames" value="$(arg tactile_prewarm_frames)"/>
+  </node>
+</launch>

@@ -1,0 +1,83 @@
+<launch>
+  <!-- 输出与采样频率 -->
+  <arg name="out_dir" default="/home/yao/catkin_ws/data/darko"/>
+  <arg name="rate_hz" default="15.0"/>
+  <arg name="slop_sec" default="0.10"/>
+
+  <!-- 设备开关 -->
+  <arg name="enable_rs" default="true"/>
+  <arg name="enable_kinect" default="true"/>
+  <!-- 新增：Kinect2 开关 -->
+  <arg name="enable_kinect2" default="true"/>
+
+  <!-- 深度开关 -->
+  <arg name="enable_rs_depth" default="true"/>
+  <arg name="enable_kinect_depth" default="true"/>
+
+  <!-- 新增：Kinect2 深度开关 -->
+  <arg name="enable_kinect2_depth" default="true"/>
+
+  <!-- 图像话题（压缩/原始按你的系统来）-->
+  <arg name="rs_color_topic"     default="/arm_rs/color/image_raw/compressed"/>
+  <arg name="rs_depth_topic"     default="/arm_rs/aligned_depth_to_color/image_raw/compressed"/>
+  <arg name="kinect_color_topic" default="/k4a1/rgb/image_raw/compressed"/>
+  <arg name="kinect_depth_topic" default="/k4a1/depth_to_rgb/image_raw/compressed"/>
+  <!-- 新增：Kinect2 话题 -->
+  <arg name="kinect2_color_topic" default="/robot/top_right_rgbd_camera_2/rgb/image_raw/compressed"/>
+  <arg name="kinect2_depth_topic" default="/robot/top_right_rgbd_camera_2/depth_to_rgb/image_raw/compressed"/>
+
+  <!-- arm_q话题 -->
+  <arg name="arm_joint_topic" default="/franka_state_controller/joint_states"/>
+
+  <!-- 图像时间戳与预热 -->
+  <arg name="img_stamp_mode" default="auto"/>   <!-- auto|msg|now -->
+  <arg name="max_stamp_skew" default="1.0"/>
+  <arg name="rs_prewarm_frames" default="30"/>
+  <!-- 新增：Kinect 预热帧数（脚本里有该参数） -->
+  <arg name="kinect_prewarm_frames" default="30"/>
+
+  <!-- 末端执行器（如需） -->
+  <arg name="require_ee" default="true"/>
+
+  <!-- 新增：底座位姿用的 odom 话题 -->
+  <arg name="base_odom_topic" default="/robot/robotnik_base_control/odom"/>
+
+  <node pkg="data_record" type="tabletask_datarecord.py" name="darko_tabletask_datarecord"
+        output="screen" clear_params="true">
+
+    <param name="out_dir" value="$(arg out_dir)"/>
+
+    <param name="rate_hz"  value="$(arg rate_hz)"/>
+    <param name="slop_sec" value="$(arg slop_sec)"/>
+
+    <!-- 设备开关 -->
+    <param name="enable_rs"      value="$(arg enable_rs)"/>
+    <param name="enable_kinect"  value="$(arg enable_kinect)"/>
+    <param name="enable_kinect2" value="$(arg enable_kinect2)"/>
+
+    <!-- 深度开关 -->
+    <param name="enable_rs_depth"      value="$(arg enable_rs_depth)"/>
+    <param name="enable_kinect_depth"  value="$(arg enable_kinect_depth)"/>
+    <param name="enable_kinect2_depth" value="$(arg enable_kinect2_depth)"/>
+
+    <!-- 图像话题 -->
+    <param name="rs_color_topic"      value="$(arg rs_color_topic)"/>
+    <param name="rs_depth_topic"      value="$(arg rs_depth_topic)"/>
+    <param name="kinect_color_topic"  value="$(arg kinect_color_topic)"/>
+    <param name="kinect_depth_topic"  value="$(arg kinect_depth_topic)"/>
+    <!-- 新增：Kinect2 话题 -->
+    <param name="kinect2_color_topic" value="$(arg kinect2_color_topic)"/>
+    <param name="kinect2_depth_topic" value="$(arg kinect2_depth_topic)"/>
+
+    <!-- 图像时间戳与预热 -->
+    <param name="img_stamp_mode"        value="$(arg img_stamp_mode)"/>
+    <param name="max_stamp_skew"        value="$(arg max_stamp_skew)"/>
+    <param name="rs_prewarm_frames"     value="$(arg rs_prewarm_frames)"/>
+    <param name="kinect_prewarm_frames" value="$(arg kinect_prewarm_frames)"/>
+
+    <!-- 末端 & 位姿 -->
+    <param name="require_ee"        value="$(arg require_ee)"/>
+    <!-- 新增：底座 odom 话题（脚本会记录 position + orientation quaternion） -->
+    <param name="base_odom_topic"   value="$(arg base_odom_topic)"/>
+  </node>
+</launch>

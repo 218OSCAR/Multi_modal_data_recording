@@ -1,0 +1,59 @@
+<launch>
+  <!-- ========= 基本参数 ========= -->
+  <arg name="out_dir"  default="/home/yao/catkin_ws/data/darko"/>
+  <arg name="rate_hz"  default="15.0"/>
+  <arg name="slop_sec" default="0.10"/>
+
+  <!-- ========= Franka / Gripper / EE 相关 ========= -->
+  <arg name="arm_joint_topic"     default="/franka_state_controller/joint_states"/>
+  <arg name="gripper_joint_topic" default="/franka_gripper/joint_states"/>
+  <arg name="franka_state_topic"  default="/franka_state_controller/franka_states"/>
+  <arg name="require_ee"          default="true"/>
+  <!-- 可按需覆盖关节名顺序（与脚本默认一致即可不传） -->
+
+  <!-- ========= 两路 RealSense 话题（均为 compressed）========= -->
+  <!-- Arm 侧 RealSense -->
+  <arg name="arm_rs_color_topic" default="/arm_rs/color/image_raw/compressed"/>
+  <arg name="arm_rs_depth_topic" default="/arm_rs/aligned_depth_to_color/image_raw/compressed"/>
+  <arg name="enable_arm_rs_depth" default="true"/>
+
+  <!-- Out-hand 侧 RealSense -->
+  <arg name="outhand_rs_color_topic" default="/outhand_rs/color/image_raw/compressed"/>
+  <arg name="outhand_rs_depth_topic" default="/outhand_rs/aligned_depth_to_color/image_raw/compressed"/>
+  <arg name="enable_outhand_rs_depth" default="true"/>
+
+  <!-- ========= 图像时间戳策略 & 预热 ========= -->
+  <arg name="img_stamp_mode"    default="auto"/>   <!-- auto | msg | now -->
+  <arg name="max_stamp_skew"    default="1.0"/>
+  <arg name="rs_prewarm_frames" default="30"/>
+
+  <!-- ========= 运行节点 ========= -->
+  <node pkg="data_record" type="2rs_frankapose_datarecorder.py" name="darko_rs2_datarecord"
+        output="screen" clear_params="true">
+
+    <!-- 基本参数 -->
+    <param name="out_dir"  value="$(arg out_dir)"/>
+    <param name="rate_hz"  value="$(arg rate_hz)"/>
+    <param name="slop_sec" value="$(arg slop_sec)"/>
+
+    <!-- Franka / Gripper / EE -->
+    <param name="arm_joint_topic"     value="$(arg arm_joint_topic)"/>
+    <param name="gripper_joint_topic" value="$(arg gripper_joint_topic)"/>
+    <param name="franka_state_topic"  value="$(arg franka_state_topic)"/>
+    <param name="require_ee"          value="$(arg require_ee)"/>
+
+    <!-- 两路 RealSense 话题与深度开关 -->
+    <param name="arm_rs_color_topic"     value="$(arg arm_rs_color_topic)"/>
+    <param name="arm_rs_depth_topic"     value="$(arg arm_rs_depth_topic)"/>
+    <param name="enable_arm_rs_depth"    value="$(arg enable_arm_rs_depth)"/>
+
+    <param name="outhand_rs_color_topic"  value="$(arg outhand_rs_color_topic)"/>
+    <param name="outhand_rs_depth_topic"  value="$(arg outhand_rs_depth_topic)"/>
+    <param name="enable_outhand_rs_depth" value="$(arg enable_outhand_rs_depth)"/>
+
+    <!-- 图像时间戳策略 & 预热 -->
+    <param name="img_stamp_mode"    value="$(arg img_stamp_mode)"/>
+    <param name="max_stamp_skew"    value="$(arg max_stamp_skew)"/>
+    <param name="rs_prewarm_frames" value="$(arg rs_prewarm_frames)"/>
+  </node>
+</launch>
